@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Portfolio | Creative Professional</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;500;600&family=Literata:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* 1. Typography & Reset */
+    body { font-family: 'Literata', serif; font-weight: 300; font-size: 1.05rem; letter-spacing: -.003em; color: #1a1a1a; line-height: 1.58; background-color: #fff; }
+    h1, h2, h3, .header-text, .hawley-role { font-family: 'Cormorant Garamond', serif; font-weight: 500; letter-spacing: .012em; line-height: 1.06; color: #111; }
+    .hawley-heading { font-family: 'Cormorant Garamond', serif; font-weight: 400; letter-spacing: .01em; line-height: 1.03; font-size: clamp(2.8rem, 6.5vw, 4.8rem); } 
+    .hawley-role { font-weight: 600; font-size: clamp(2.2rem, 6vw, 4.2rem); text-transform: uppercase; letter-spacing: .06em; color: #111; }
+    
+    /* 2. Layout & Views */
+    #main-content-container { min-height: calc(100vh - 72px); margin-top: 72px; position: relative; }
+    #home-links { height: calc(100vh - 72px); display: flex; align-items: center; justify-content: center; text-align: center; }
+    .content-view { display: none; padding-bottom: 5rem; }
+    .footer-main { border-top: 1px solid #f3f4f6; padding: 2rem 0; display: none; }
+
+    /* 3. Navigation Overlay */
+    .overlay { height: 100%; width: 0; position: fixed; z-index: 50; top: 0; left: 0; background-color: rgba(255,255,255,0.98); backdrop-filter: blur(10px); overflow-x: hidden; transition: 0.5s; }
+    .overlay-content { position: relative; top: 20%; width: 100%; text-align: center; margin-top: 30px; }
+    .overlay a { padding: 15px; text-decoration: none; font-size: clamp(2rem, 5vw, 4rem); font-family: 'Cormorant Garamond', serif; color: #888; display: block; transition: 0.3s; }
+    .overlay a:hover { color: #111; }
+    .overlay .closebtn { position: absolute; top: 20px; right: 45px; font-size: 60px; cursor: pointer; color: #111; }
+
+    /* 4. Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 1.2s ease forwards; }
+    .fade-in-delay { animation-delay: 0.4s; opacity: 0; }
+    .fade-section-in { animation: fadeIn 0.8s ease forwards; }
+
+    /* Role Rotation Effect */
+    .role-rotate { height: 1.2em; overflow: hidden; position: relative; }
+    .role-rotate span { display: block; height: 100%; animation: rotate 8s infinite ease-in-out; }
+    @keyframes rotate {
+      0%, 30% { transform: translateY(0); }
+      33%, 63% { transform: translateY(-100%); }
+      66%, 96% { transform: translateY(-200%); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+  
+  <div id="myNav" class="overlay">
+    <span class="closebtn" onclick="closeNav()">&times;</span>
+    <div class="overlay-content">
+      <a href="javascript:void(0)" onclick="showView('origin')">The Origin</a>
+      <a href="javascript:void(0)" onclick="showView('momentum')">The Momentum</a>
+      <a href="javascript:void(0)" onclick="showView('discipline')">The Discipline</a>
+      <a href="javascript:void(0)" onclick="showView('onthought')">On Thought</a>
+      <a href="javascript:void(0)" onclick="showView('connect')">Connect</a>
+    </div>
+  </div>
+
+  <header class="fixed top-0 w-full z-40 bg-white/90 backdrop-blur border-b border-gray-100 h-[72px]">
+    <div class="max-w-7xl mx-auto h-full flex items-center justify-between px-4 sm:px-6 lg:px-8">
+      <button onclick="showView('home-links')" class="header-text text-xl md:text-2xl font-semibold tracking-tight text-gray-900 hover:text-gray-600 transition-colors">
+        AMRUTHA DHANEKULA
+      </button>
+      <button class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-gray-700 hover:text-gray-900 py-2 px-4 rounded-full border border-gray-300/80 hover:border-gray-600 transition" onclick="openNav()">
+        The Split Selves
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content-container">
+    
+    <section id="home-links">
+      <div class="max-w-3xl mx-auto px-6">
+        <h1 class="hawley-heading fade-in">
+          <span class="block text-gray-400">There are a few versions</span>
+          <span class="block text-gray-400">of me here &mdash;</span>
+        </h1>
+
+        <div class="mt-4">
+          <div class="role-rotate hawley-role">
+            <span>THE BUILDER</span>
+            <span>THE BALANCER</span>
+            <span>THE OVERTHINKER</span>
+          </div>
+        </div>
+
+        <p class="fade-in fade-in-delay header-text text-lg sm:text-xl text-gray-500 pt-6">
+          The others prefer to stay hidden.
+        </p>
+
+        <div class="pt-12 flex flex-col items-center gap-3 text-[10px] tracking-[0.4em] uppercase text-gray-400">
+          <span class="animate-bounce">↓</span>
+          <span>Open the index to explore</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="origin" class="content-view">
+      <div class="max-w-4xl mx-auto px-6 py-12">
+        <button onclick="showView('home-links')" class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-12 hover:text-black transition-colors">&larr; Return</button>
+        <h2 class="hawley-heading mb-12">The Origin &mdash;</h2>
+        <div class="grid md:grid-cols-3 gap-12">
+            <div class="md:col-span-2 space-y-6">
+                <p class="text-xl">I'm <span class="italic">[Your Name]</span>, a creator focused on elegant design and thoughtful building.</p>
+                <p>I move between product design, front-end development, and narrative strategy. I like being in the room where an idea is still a sentence in a notebook.</p>
+                <a href="#" class="inline-block border-b border-black pb-1 font-medium mt-4">Download Resume (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="momentum" class="content-view">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <button onclick="showView('home-links')" class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-12 hover:text-black">&larr; Return</button>
+        <h2 class="hawley-heading mb-16 text-center">The Momentum</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden bg-gray-100 aspect-video mb-6">
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105">
+            </div>
+            <h3 class="text-2xl mb-2">E-Commerce UX Revamp</h3>
+            <p class="text-sm uppercase tracking-widest text-gray-400">Product Design / 2024</p>
+          </div>
+          <div class="group cursor-pointer">
+            <div class="overflow-hidden bg-gray-100 aspect-video mb-6">
+                <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105">
+            </div>
+            <h3 class="text-2xl mb-2">Project Chronos</h3>
+            <p class="text-sm uppercase tracking-widest text-gray-400">Personal Project / Beta</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+  <footer class="footer-main">
+    <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center text-[10px] tracking-[0.2em] uppercase text-gray-400 gap-4">
+      <p>&copy; <span id="current-year"></span> [Your Name]</p>
+      <div class="space-x-6">
+        <a href="#" class="hover:text-black">Privacy</a>
+        <a href="#" class="hover:text-black">Terms</a>
+        <a href="mailto:email@example.com" class="hover:text-black">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const VIEWS = ["home-links", "origin", "momentum", "discipline", "onthought", "connect"];
+    const footer = document.querySelector(".footer-main");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      showView("home-links");
+    });
+
+    function showView(viewId) {
+      closeNav();
+      
+      // Toggle Footer visibility
+      footer.style.display = (viewId === "home-links") ? "none" : "block";
+
+      VIEWS.forEach((id) => {
+        const view = document.getElementById(id);
+        if (!view) return;
+
+        if (id === viewId) {
+          view.style.display = (id === "home-links") ? "flex" : "block";
+          window.scrollTo(0, 0);
+          view.classList.remove("fade-section-in");
+          void view.offsetWidth; // Force reflow
+          view.classList.add("fade-section-in");
+        } else {
+          view.style.display = "none";
+        }
+      });
+    }
+
+    function openNav() { document.getElementById("myNav").style.width = "100%"; }
+    function closeNav() { document.getElementById("myNav").style.width = "0%"; }
+  </script>
+</body>
+</html>
